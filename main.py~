@@ -1,0 +1,23 @@
+from pathlib import Path
+from tokenizer import tokenize
+import config
+
+
+
+def get_all_docs():
+    target_dir = config.target_dir
+    for regular_file in pathlib.walk(target_dir):
+        pass
+    pass
+
+
+def get_match(query):
+    """
+    Recursively search and fetch all docs.
+    """
+    pass
+
+
+
+if __name__ == '__main__':
+    
