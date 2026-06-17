@@ -56,11 +56,20 @@ def get_matches(query, target_path=str(Path(config.target_dir).absolute())):
     else:
         old_entries[query] = {}
     updated_entry =  update_entry(old_entries[query], target_path, query)
-    return old_entries[query][target_path]
+    return updated_entry[target_path]
     
+
+
+def init_index():
+    rfiles = get_all_docs(config.target_dir)
+    rnames = [r.stem for r in rfiles]
+    tokens = tokenize(rnames)
+    for token in tokens:
+        get_matches(token)
 
 
 
 if __name__ == '__main__':
+    #init_index()
     matches = get_matches(config.test_query) if len(sys.argv) < 2 else get_matches(sys.argv[1])
     print(matches)
